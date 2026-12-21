@@ -20,7 +20,9 @@ blueprint:
           multiple: false
 
     scroll_target:
-      name: Scroll wheel target entity (light)
+      name: "(Optional) Light target"
+      description: Leave empty for a fan-only wheel.
+      default: null
       selector:
         entity:
           filter:
@@ -482,9 +484,13 @@ action:
                           entity_id: "{{ fan_target }}"
                   - conditions: []
                     sequence:
-                      - service: light.turn_on
-                        target:
-                          entity_id: !input scroll_target
+                      - if:
+                          - condition: template
+                            value_template: "{{ brightness_target is not none }}"
+                        then:
+                          - service: light.turn_on
+                            target:
+                              entity_id: !input scroll_target
 
       # OFF
       - conditions:
@@ -511,9 +517,13 @@ action:
                     sequence: []  # fan mode: OFF does nothing
                   - conditions: []
                     sequence:
-                      - service: light.turn_off
-                        target:
-                          entity_id: !input scroll_target
+                      - if:
+                          - condition: template
+                            value_template: "{{ brightness_target is not none }}"
+                        then:
+                          - service: light.turn_off
+                            target:
+                              entity_id: !input scroll_target
 
       # ON DOUBLE
       - conditions:
@@ -563,11 +573,15 @@ action:
                         sequence: !input button_on_double
                       - conditions: []
                         sequence:
-                          - service: light.turn_on
-                            target:
-                              entity_id: !input scroll_target
-                            data:
-                              brightness: 255
+                          - if:
+                              - condition: template
+                                value_template: "{{ brightness_target is not none }}"
+                            then:
+                              - service: light.turn_on
+                                target:
+                                  entity_id: !input scroll_target
+                                data:
+                                  brightness: 255
 
       # OFF DOUBLE
       - conditions:
@@ -580,9 +594,13 @@ action:
                     value_template: "{{ button_off_double_seq | length > 0 }}"
                 sequence: !input button_off_double
             default:
-              - service: light.turn_off
-                target:
-                  entity_id: !input scroll_target
+              - if:
+                  - condition: template
+                    value_template: "{{ brightness_target is not none }}"
+                then:
+                  - service: light.turn_off
+                    target:
+                      entity_id: !input scroll_target
 
 mode: restart
 max_exceeded: silent
