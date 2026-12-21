@@ -380,7 +380,7 @@ action:
                     target:
                       entity_id: "{{ fan_target }}"
                     data:
-                      percentage: "{{ [[((lvl|float/241.0)*100)|round(0)|int, 100]|min, 1]|max }}"
+                      percentage: "{{ [[((lvl|float/241.0)*100)|round(0)|int, 100]|min, 10]|max }}"
                   # Update last activity timestamp
                   - if:
                       - condition: template
