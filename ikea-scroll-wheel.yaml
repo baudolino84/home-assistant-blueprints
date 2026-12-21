@@ -490,7 +490,7 @@ action:
                         then:
                           - service: light.turn_on
                             target:
-                              entity_id: !input scroll_target
+                              entity_id: "{{ brightness_target }}"
 
       # OFF
       - conditions:
@@ -523,7 +523,7 @@ action:
                         then:
                           - service: light.turn_off
                             target:
-                              entity_id: !input scroll_target
+                              entity_id: "{{ brightness_target }}"
 
       # ON DOUBLE
       - conditions:
@@ -579,7 +579,7 @@ action:
                             then:
                               - service: light.turn_on
                                 target:
-                                  entity_id: !input scroll_target
+                                  entity_id: "{{ brightness_target }}"
                                 data:
                                   brightness: 255
 
@@ -600,7 +600,7 @@ action:
                 then:
                   - service: light.turn_off
                     target:
-                      entity_id: !input scroll_target
+                      entity_id: "{{ brightness_target }}"
 
 mode: restart
 max_exceeded: silent
