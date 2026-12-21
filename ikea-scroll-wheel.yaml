@@ -374,7 +374,7 @@ action:
               # Fan speed mode (lowest speed step to 100%)
               - conditions:
                   - condition: template
-                    value_template: "{{ effective_mode == 'fan' and fan_target is not none and lvl is not none }}"
+                    value_template: "{{ effective_mode == 'fan' and fan_target is not none and lvl is not none and is_state(fan_target, 'on') }}"
                 sequence:
                   - service: fan.set_percentage
                     target:
@@ -433,7 +433,7 @@ action:
               # Fan speed mode (lowest speed step to 100%)
               - conditions:
                   - condition: template
-                    value_template: "{{ effective_mode == 'fan' and fan_target is not none and lvl is not none }}"
+                    value_template: "{{ effective_mode == 'fan' and fan_target is not none and lvl is not none and is_state(fan_target, 'on') }}"
                 sequence:
                   - service: fan.set_percentage
                     target:
