@@ -371,7 +371,7 @@ action:
                         data:
                           timestamp: "{{ now().timestamp() }}"
 
-              # Fan speed mode (1-100%, never off)
+              # Fan speed mode (lowest speed step to 100%)
               - conditions:
                   - condition: template
                     value_template: "{{ effective_mode == 'fan' and fan_target is not none and lvl is not none }}"
@@ -380,7 +380,10 @@ action:
                     target:
                       entity_id: "{{ fan_target }}"
                     data:
-                      percentage: "{{ [[((lvl|float/241.0)*100)|round(0)|int, 100]|min, 10]|max }}"
+                      percentage: >
+                        {% set step = state_attr(fan_target, 'percentage_step') | float(1) %}
+                        {% set low = step | round(0, 'ceil') | int %}
+                        {{ [[((lvl|float/241.0)*100)|round(0)|int, 100]|min, low]|max }}
                   # Update last activity timestamp
                   - if:
                       - condition: template
@@ -427,7 +430,7 @@ action:
                         data:
                           timestamp: "{{ now().timestamp() }}"
 
-              # Fan speed mode (1-100%, never off)
+              # Fan speed mode (lowest speed step to 100%)
               - conditions:
                   - condition: template
                     value_template: "{{ effective_mode == 'fan' and fan_target is not none and lvl is not none }}"
@@ -436,7 +439,10 @@ action:
                     target:
                       entity_id: "{{ fan_target }}"
                     data:
-                      percentage: "{{ [[((lvl|float/241.0)*100)|round(0)|int, 100]|min, 10]|max }}"
+                      percentage: >
+                        {% set step = state_attr(fan_target, 'percentage_step') | float(1) %}
+                        {% set low = step | round(0, 'ceil') | int %}
+                        {{ [[((lvl|float/241.0)*100)|round(0)|int, 100]|min, low]|max }}
                   # Update last activity timestamp
                   - if:
                       - condition: template
